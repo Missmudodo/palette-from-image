@@ -31,10 +31,18 @@
       <section id="palette" aria-labelledby="palette-heading" hidden>
         <div class="palette-header">
           <h2 id="palette-heading">图片主色</h2>
-          <label for="color-count">色块数量 <output id="color-count-value" for="color-count">6</output></label>
-          <input type="range" id="color-count" min="3" max="12" value="6">
+          <div class="count-control">
+            <label for="color-count">色块数量 <output id="color-count-value" for="color-count">6</output></label>
+            <input type="range" id="color-count" min="3" max="12" value="6">
+          </div>
         </div>
         <ul id="swatches"></ul>
+        <div class="export-actions" id="export-actions" role="group" aria-label="导出色卡" hidden>
+          <button type="button" id="download-png">下载 PNG 色卡</button>
+          <button type="button" id="copy-css">复制 CSS 变量</button>
+          <button type="button" id="download-css">下载 CSS</button>
+        </div>
+        <textarea id="css-fallback" aria-label="可手动复制的 CSS 变量" readonly hidden></textarea>
         <p id="palette-status" role="status"></p>
       </section>
     </main>

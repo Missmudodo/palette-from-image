@@ -95,13 +95,28 @@ figcaption {
   overflow-wrap: anywhere;
 }
 
-#palette { margin-top: 2rem; }
-.palette-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.85rem; }
-.palette-header h2 { flex-basis: 100%; margin: 0 0 0.25rem; font-size: 1.35rem; }
-#color-count { accent-color: #345044; }
+#palette {
+  margin-top: 1.5rem;
+  padding: clamp(0.85rem, 4vw, 1.5rem);
+  border: 1px solid #d8ddd3;
+  border-radius: 0.75rem;
+  background: #fdfbf6;
+}
+
+.palette-header, .count-control, .export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+}
+
+.palette-header { justify-content: space-between; }
+.palette-header h2 { margin: 0; font-size: 1.35rem; }
+.count-control { color: #4c6257; font-size: 0.875rem; }
+#color-count { width: 7rem; accent-color: #345044; }
 #swatches {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.65rem;
   padding: 0;
   margin: 1rem 0 0;
@@ -122,5 +137,35 @@ figcaption {
 }
 
 .swatch:hover { background: #e8eee5; }
-.swatch-chip { display: block; min-height: 3.5rem; }
-#palette-status { min-height: 1.5em; margin: 0.6rem 0 0; color: #4c6257; }
+.swatch-chip { display: block; min-height: clamp(3.5rem, 10vw, 5.75rem); }
+.export-actions { margin-top: 1rem; }
+.export-actions button { font-size: 0.875rem; }
+.export-actions button:not(:first-child) {
+  border: 1px solid #839084;
+  background: transparent;
+  color: #345044;
+}
+
+.export-actions button:not(:first-child):hover { background: #e8eee5; }
+#css-fallback {
+  width: 100%;
+  min-height: 8rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid #839084;
+  border-radius: 0.35rem;
+  background: #fffdf8;
+  color: #282d27;
+  font: 0.85rem ui-monospace, monospace;
+}
+
+#palette-status { margin: 0.6rem 0 0; color: #4c6257; }
+#palette-status:empty { margin: 0; }
+
+@media (max-width: 36rem) {
+  #swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 19rem) {
+  #swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
