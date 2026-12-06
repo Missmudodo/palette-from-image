@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="从一张图片开始，制作自己的配色。">
+    <title>从图取色 | Palette from Image</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="wordmark" lang="en">Palette from Image</span>
+        <h1>从图取色</h1>
+      </header>
+
+      <section aria-label="图片上传">
+        <div class="drop-zone" id="drop-zone">
+          <div class="upload-icon" aria-hidden="true">↑</div>
+          <p class="drop-title">将图片拖到这里</p>
+          <button type="button" id="choose">选择图片</button>
+          <input type="file" id="file" accept="image/*" hidden>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <figure id="preview" hidden>
+          <img id="image" alt="上传的图片预览">
+          <figcaption id="filename"></figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>
