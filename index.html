@@ -28,6 +28,15 @@
           <figcaption id="filename"></figcaption>
         </figure>
       </section>
+      <section id="palette" aria-labelledby="palette-heading" hidden>
+        <div class="palette-header">
+          <h2 id="palette-heading">图片主色</h2>
+          <label for="color-count">色块数量 <output id="color-count-value" for="color-count">6</output></label>
+          <input type="range" id="color-count" min="3" max="12" value="6">
+        </div>
+        <ul id="swatches"></ul>
+        <p id="palette-status" role="status"></p>
+      </section>
     </main>
   </body>
 </html>

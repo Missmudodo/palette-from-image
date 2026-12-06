@@ -94,3 +94,33 @@ figcaption {
   color: #4c6257;
   overflow-wrap: anywhere;
 }
+
+#palette { margin-top: 2rem; }
+.palette-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.85rem; }
+.palette-header h2 { flex-basis: 100%; margin: 0 0 0.25rem; font-size: 1.35rem; }
+#color-count { accent-color: #345044; }
+#swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 0.65rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.swatch {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0 0 0.55rem;
+  overflow: hidden;
+  border: 1px solid #d8ddd3;
+  background: #fdfbf6;
+  color: #282d27;
+  font: 0.85rem ui-monospace, monospace;
+  user-select: text;
+}
+
+.swatch:hover { background: #e8eee5; }
+.swatch-chip { display: block; min-height: 3.5rem; }
+#palette-status { min-height: 1.5em; margin: 0.6rem 0 0; color: #4c6257; }
